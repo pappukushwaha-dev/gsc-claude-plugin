@@ -1,31 +1,23 @@
-![Orgalytics AI Insights for Google Search Console](icon.png)
+![Orgalytics AI Insights for Google Search Console](.claude-plugin/icon.png)
 
 # Orgalytics AI Insights for Google Search Console
 
 <p>
-  <img src="https://img.shields.io/badge/version-0.2.0-1d4ed8" alt="Version">
+  <img src="https://img.shields.io/badge/version-0.2.1-1d4ed8" alt="Version">
   <img src="https://img.shields.io/badge/MCP-compatible-0f8a5f" alt="MCP compatible">
   <img src="https://img.shields.io/badge/auth-OAuth-7c3aed" alt="OAuth">
   <img src="https://img.shields.io/badge/read--only-6b6e86" alt="Read-only">
 </p>
 
-![Orgalytics AI Insights for Google Search Console banner](docs/images/banner.png)
-
 Connect Claude to the **Google Search Console MCP server** (`https://mcp.orgalytics.ai/mcp`) so you can pull performance reports with previous-period comparison, find growth opportunities near page one, check keyword cannibalization, and review sitemaps and your store's GSC Action Center — right from Claude.
 
 This plugin is a **client**: it only connects to the hosted MCP server. It does not change or redeploy any server code, so nothing in the existing GSC/app flow is affected.
 
-## Quick start
+Add it from the Claude plugin directory and connect your Google Search Console account when prompted. Details: https://mcp.orgalytics.ai/
 
-```
-/plugin marketplace add pappukushwaha-dev/gsc-claude-plugin
-/plugin install orgalytics-ai-insights-for-google-search-console@orgalytics
-/orgalytics-ai-insights-for-google-search-console:report
-```
+The first time a tool runs, the OAuth consent page opens in your browser. See [First connection](#first-connection).
 
-The first command that calls a tool opens the OAuth consent page in your browser. See [First connection](#first-connection).
-
-![Ask Claude for an SEO report — tools run, findings appear](docs/images/demo.gif)
+Ask Claude for an SEO report and the tools run in your conversation — findings appear inline, no dashboard needed.
 
 ## Contents
 
@@ -35,7 +27,6 @@ The first command that calls a tool opens the OAuth consent page in your browser
 - [Skills (model-invoked)](#skills-model-invoked)
 - [Commands (slash commands)](#commands-slash-commands)
 - [Agent](#agent)
-- [Install](#install)
 - [Privacy](#privacy)
 - [Troubleshooting](#troubleshooting)
 
@@ -45,13 +36,12 @@ The first command that calls a tool opens the OAuth consent page in your browser
 google-search-console/
 ├── .claude-plugin/
 │   ├── plugin.json              # Plugin manifest
-│   └── marketplace.json         # Marketplace entry so it installs via /plugin
-├── .mcp.json                    # Connects to https://mcp.orgalytics.ai/mcp (OAuth)
-├── commands/                    # Slash commands (one per workflow)
-│   ├── report.md                # /orgalytics-ai-insights-for-google-search-console:report -> search_analytics + compare_periods
-│   ├── opportunities.md         # /orgalytics-ai-insights-for-google-search-console:opportunities -> get_growth_opportunities + get_action_center
-│   ├── cannibalization.md       # /orgalytics-ai-insights-for-google-search-console:cannibalization -> find_cannibalization
-│   └── sitemaps.md              # /orgalytics-ai-insights-for-google-search-console:sitemaps -> list_sitemaps
+│   └── marketplace.json         # Marketplace entry so the directory can list it
+├── commands/                    # Guided workflows (one per task)
+│   ├── report.md                # Performance report: search_analytics + compare_periods
+│   ├── opportunities.md         # Growth opportunities: get_growth_opportunities + get_action_center
+│   ├── cannibalization.md       # Cannibalization check: find_cannibalization
+│   └── sitemaps.md              # Sitemap status: list_sitemaps
 ├── agents/
 │   └── gsc-auditor.md           # Subagent that drives a full Search Console audit end to end
 ├── skills/                      # Model-invoked skills (auto-activate from natural language)
@@ -78,20 +68,18 @@ google-search-console/
 | `find_cannibalization` | Queries split across multiple own URLs, with a suggested owner. |
 | `get_action_center` | Insight reports and site health from the Orgalytics dashboard. |
 
-![Sample SEO performance report card](docs/images/report-preview.png)
+Each report renders as a single card: click, impression and CTR totals with period-over-period deltas, followed by a ranked table of top queries and pages.
 
 Numbers in the sample report are design-document sample data, not live metrics.
 
 ## First connection
 
-1. After install, run `/mcp` and confirm the `orgalytics-ai-insights` server is listed.
+1. After adding the plugin, open Claude's connect screen and confirm the Orgalytics server is listed.
 2. The first tool call opens the Orgalytics connect page in your browser.
 3. Sign in with Google and approve the Search Console scopes.
 4. Return to Claude — the tools now return live data.
 
-Once connected, the server exposes 9 read-only tools: `whoami`, `store_info`, `list_properties`, `list_sitemaps`, `search_analytics`, `compare_periods`, `get_growth_opportunities`, `find_cannibalization` and `get_action_center`. If a tool returns 401, run `/mcp` and complete the OAuth prompt.
-
-![First connection: install, /mcp, OAuth approval](docs/images/connect-preview.png)
+Once connected, the server exposes 9 read-only tools: `whoami`, `store_info`, `list_properties`, `list_sitemaps`, `search_analytics`, `compare_periods`, `get_growth_opportunities`, `find_cannibalization` and `get_action_center`. If a tool returns 401, reconnect the server and complete the sign-in prompt.
 
 ## Skills (model-invoked)
 
@@ -102,12 +90,12 @@ Skills auto-activate from natural language:
 - **Keyword Cannibalization Check** — queries split across multiple own URLs, with a primary-page recommendation.
 - **Site Health** — connection, store setup, properties and sitemap coverage.
 
-## Commands (slash commands)
+## What you can ask for
 
-- `/orgalytics-ai-insights-for-google-search-console:report [date_range]` — SEO performance report.
-- `/orgalytics-ai-insights-for-google-search-console:opportunities [date_range]` — growth opportunities ranked by impact.
-- `/orgalytics-ai-insights-for-google-search-console:cannibalization [date_range]` — keyword cannibalization check.
-- `/orgalytics-ai-insights-for-google-search-console:sitemaps [date_range]` — sitemap status.
+- A performance report for any date range — totals with period-over-period comparison.
+- Growth opportunities ranked by likely impact.
+- A keyword cannibalization check.
+- Sitemap status.
 
 ## Agent
 
@@ -115,10 +103,10 @@ Skills auto-activate from natural language:
 
 ## Privacy
 
-Read-only. The plugin and server read Search Console data for your connected property and never modify your site or your Search Console account. No credentials are stored in the plugin.
+Read-only. The plugin and server read Search Console data for your connected property and never modify your site or your Search Console account. Your Google sign-in stays with the hosted server — nothing is stored in the plugin.
 
 ## Troubleshooting
 
-- **401 from a tool** — run `/mcp` and complete the OAuth prompt.
+- **401 from a tool** — reconnect the server and complete the sign-in prompt.
 - **Empty data** — GSC data lags 1-2 days; pick a window ending at least 2 days ago.
 - **Wrong property** — check the connected property in the Orgalytics dashboard, then re-ask.

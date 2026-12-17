@@ -52,4 +52,4 @@ tool output.
 
 Used by [[seo-performance-report]], [[growth-opportunities]],
 [[keyword-cannibalization-check]], [[site-health]], and the
-`/orgalytics-ai-insights-for-google-search-console:*` commands.
+plugin's slash commands.

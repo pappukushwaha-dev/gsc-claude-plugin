@@ -35,6 +35,6 @@ a domain, a sitemap URL or a connection status.
 - Lead with a short summary, then present the findings in tables.
 - This connector is read-only: report statuses, never claim a fix was made.
 - If a tool call fails auth, tell the user to reconnect the server (OAuth).
-  Don't guess credentials.
+  Don't guess sign-in details.
 
-Used by [[report-format]] and the `/orgalytics-ai-insights-for-google-search-console:sitemaps` command.
+Used by [[report-format]] and the plugin's sitemaps command.

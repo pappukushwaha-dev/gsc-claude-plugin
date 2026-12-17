@@ -2,14 +2,15 @@
   "name": "orgalytics-ai-insights-for-google-search-console",
   "displayName": "Orgalytics AI Insights for Google Search Console",
   "description": "Connect Claude to the Google Search Console MCP server: performance reports with period comparison, growth opportunities near page one, keyword cannibalization checks, sitemaps and your store's GSC Action Center.",
-  "version": "0.2.0",
+  "version": "0.2.3",
   "author": {
     "name": "Orgalytics",
     "url": "https://mcp.orgalytics.ai"
   },
   "homepage": "https://mcp.orgalytics.ai/",
   "repository": "https://github.com/pappukushwaha-dev/gsc-claude-plugin",
-  "license": "MIT",
   "privacyPolicyUrl": "https://orgalytics.ai/privacy-policy",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": ["mcp", "google-search-console", "seo", "analytics", "gsc"]
 }

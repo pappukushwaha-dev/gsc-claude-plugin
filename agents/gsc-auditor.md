@@ -31,7 +31,7 @@ dates, queries or URLs.
 ## Method
 
 1. **Confirm the connection.** Call `whoami` first; if it fails auth, tell the
-   user to reconnect (OAuth) — don't guess credentials.
+   user to reconnect (OAuth) — don't guess sign-in details.
 2. **Ground every number.** Pull `search_analytics` for the window, then
    `compare_periods` against the previous equal-length window. Totals, CTR and
    position must come from these calls only.
@@ -60,6 +60,6 @@ dates, queries or URLs.
 - Respect rate limits and plan limits if a tool reports them. Don't retry
   blindly; surface the limit and move on.
 - If a tool call fails auth, tell the user to reconnect the server (OAuth).
-  Don't guess credentials.
+  Don't guess sign-in details.
 - This connector is read-only: present findings and suggestions, never claim
   a change was made to the site or to Search Console.

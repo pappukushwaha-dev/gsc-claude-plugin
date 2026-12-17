@@ -38,6 +38,6 @@ invent a query, a URL or a position.
 - Respect rate limits and plan limits if a tool reports them. Don't retry
   blindly; surface the limit and move on.
 - If a tool call fails auth, tell the user to reconnect the server (OAuth).
-  Don't guess credentials.
+  Don't guess sign-in details.
 
-Used by [[report-format]] and the `/orgalytics-ai-insights-for-google-search-console:cannibalization` command.
+Used by [[report-format]] and the plugin's cannibalization command.
